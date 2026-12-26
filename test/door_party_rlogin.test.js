@@ -94,6 +94,8 @@ describe('DoorParty userPassword validation', () => {
         ['a number', 1234],
         ['an empty string', ''],
         ['a string with a NUL', 'XXXX\x00XXXX'],
+        ['an @file: spec that was not read', '@file:/missing/doorparty_user_pass'],
+        ['an @environment: spec that was not set', '@environment:DP_USER_PASS'],
     ]) {
         it(`refuses ${desc} as userPassword`, done => {
             runWithConfig({ userPassword }, ({ writes, warnings }) => {

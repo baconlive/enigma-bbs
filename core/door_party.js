@@ -6,6 +6,7 @@ const { MenuModule } = require('./menu_module.js');
 const { resetScreen } = require('./ansi_term.js');
 const { Errors } = require('./enig_error.js');
 const { trackDoorRunBegin, trackDoorRunEnd } = require('./door_util.js');
+const { UNRESOLVED_SPEC } = require('./config/validate.js');
 
 //  deps
 const async = require('async');
@@ -62,11 +63,15 @@ exports.getModule = class DoorPartyModule extends MenuModule {
                             bbsTag: 'string',
                             sshPort: 'number',
                             rloginPort: 'number',
+                            //  an @file: or @environment: spec that could not
+                            //  be read is left as its own text: refuse it, or
+                            //  that text becomes the user's DoorParty password
                             userPassword: (key, config) =>
                                 undefined === config[key] ||
                                 (_.isString(config[key]) &&
                                     config[key].length > 0 &&
-                                    !config[key].includes('\x00')),
+                                    !config[key].includes('\x00') &&
+                                    !UNRESOLVED_SPEC.test(config[key])),
                         },
                         callback
                     );

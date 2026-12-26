@@ -81,5 +81,7 @@ The same value is sent for every user. Set it when:
 * You are starting with DoorParty and would rather the password were not the user name.
 
 :::caution
-Changing `userPassword` (or setting it for the first time) on a board whose users already have DoorParty accounts locks those users out: their accounts keep the old password. Pick the value before your users first play.
+Changing `userPassword` (or setting it for the first time) on a board whose users already have DoorParty accounts locks those users out: their accounts keep the old password. Pick the value before your users first play. A lost or changed value can only be put right by the DoorParty administrator.
+
+If `userPassword` is an `@file:` or `@environment:` spec that can't be read, `door_party` refuses to connect rather than sending the spec's text as the password.
 :::
